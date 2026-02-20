@@ -1,0 +1,22 @@
+
+ {{ section.settings.background_image | image_url: width: 2000 | image_tag }}
+  
+{% schema %}
+    {
+  "name": "custom partner bvvv",
+  "blocks": [{"name": "Partner Block", "type": "@theme" }],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:labels.background"
+    }
+  ],
+  "presets": [
+    {
+      "name": "custom partner"
+    }
+  ]
+}
+{% endschema %}
+

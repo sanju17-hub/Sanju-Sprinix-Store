@@ -1,0 +1,20 @@
+<div> Count = {{blog.articles_count}}</div>
+<div>Handle = {{blog.handle}}</div>
+<div>Title ={{blog.title}}</div>
+<div>Url = {{blog.url}}</div>
+<div> Article = 
+{% paginate blog.articles by 1 %}
+{% for article in blog.articles %}
+  {{blog.articles}}
+  <div>article title = {{article.title}}</div>
+  <div>article content= {{article.content}}</div>
+  <div>article author = {{article.author}}</div>
+{% endfor %}
+{% paginate | default_pagination %}
+{% endpaginate %}
+{% schema %}
+{
+  "name": "t:general.blog",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,51 @@
+
+<form action="{{routes.cart_url}}" method="post" >
+{% for item in cart.items %}
+<pre>
+{{item |json}}</pre>
+<div class="cart-items">
+<div class="line-item-image"> {{item.image |img_tag }}</div>
+    <div class="line-item-items">
+     Title : {{item.title }}<br>
+     note : {{item.notes}}<br>
+     price : {{item.price | money_with_currency}}<br>
+    quantity :{{ item.quantity }}<br>
+    <a href="{{ item.url_to_remove }}">Remove</a></div>
+ 
+</div>
+{% endfor %}
+<input type="submit" name="checkout" value="checkout" >
+{% for item in cart.items %}
+  <pre> 
+  {{ item.image | img_tag }}
+  product-itle : {{ item.product.title }}<br>
+  variant-title : {{ item.variant.title }}<br>
+  price : {{ item.price }}<br>
+  final_price : {{ item.final_price }}<br>
+  quantity : {{ item.quantity }}<br>
+ {{ item.product.variants |json}}</pre>
+{% endfor %}
+</form>
+
+
+{% style %}
+.cart-items {
+  min-width:50%;
+  padding:20px; height:300px;
+    display: flex;
+    border: 1px solid #ccc;
+    justify-content: space-around;
+    align-items: center;
+}
+.line-item-items {
+    display: flex;
+    flex-direction:column;
+    gap:20px;
+}
+{% endstyle %}
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": []
+}
+{% endschema %}

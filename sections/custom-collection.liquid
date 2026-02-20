@@ -1,0 +1,46 @@
+{% paginate collection.products by 4  window_size: 1 %}
+{% for product in collections.all.products %}
+  <div class="product-card">
+    <h5>{{ product.title }}</h5>
+    <h3 class="product-images">{{ product.featured_image | img_tag }}</h3>
+    <p>{{ product.price | money }}</p>
+    <p>Available: {{ product.available }}</p>
+     <p>
+        Stock:
+        {% if product.available %}
+          In stock
+        {% else %}
+          Out of stock
+        {% endif %}
+      </p>
+
+      <p>
+        Status:
+        {% if product.metafields.custom.frontend_enabled %}
+          Enabled
+        {% else %}
+          Disabled
+        {% endif %}
+      </p>
+    <form method="post" action="/cart/add">
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+      >
+      <button type="submit">
+        Add to cart
+      </button>
+    </form>
+
+  </div>
+{% endfor %}
+{{paginate | default_pagination}}
+{% endpaginate%}
+{% style %}
+.product-card {
+  display: flex;
+  justify-content:space-between;
+  align-items: baseline;
+}
+{% endstyle %}

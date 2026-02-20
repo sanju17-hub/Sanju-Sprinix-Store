@@ -1,0 +1,50 @@
+<div>sanju</div>
+<section class="main-product">
+  {% if product %}
+<div class="product-wrapper">
+     
+    <div class="product-images">
+    {% for image in product.images %}
+        {% render 'image',  image: image %}
+    {% endfor %}
+    </div>
+      <div class="product-info">
+        <h1 class="product-title">
+          {{ product.title }}
+        </h1>
+        available:{{product.available}}
+        <div class="product-price">
+            <span>
+              {{ product.price | money }}
+            </span>
+        </div>
+    </div>
+</div>
+</section>
+
+<style>
+.main-product {
+  padding: 40px 0;
+}
+
+.product-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.product-images img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.product-title {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.product-price {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+</style>

@@ -1,0 +1,48 @@
+<article class="article-template" itemscope itemtype="http://schema.org/blogPosting">
+<h1>{{article.title}}</h1>
+{{article.image | img_url:'mediam' | img_tag}}
+<h6>{{article.author}}</h6>
+<p>{{article.content}}</p>
+<div class="form-comments">
+
+{% form 'new_comment', article %}
+  {{ form.errors | default_errors }}
+
+  <div className="name">
+    <label for="name">Name</label>
+    <input type="text" name="comment[author]" value="{{ form.author }}" />
+  </div>
+
+  <div className="email">
+    <label for="email">Email</label>
+    <input type="email" name="comment[email]" value="{{ form.email }}" />
+  </div>
+
+  <div className="comment">
+    <label for="comment">Comment</label>
+    <textarea name="comment[body]">{{ form.body }}</textarea>
+  </div>
+
+  <div className="submit">
+    <input type="submit" value="Post" />
+  </div>
+{% endform %}
+{% paginate article.comments by 1 %}
+  {% for comment in article.comments %}
+   <br> {{comment.email}}<br>
+    {{comment.author}}<br>
+  {% endfor %}
+
+  {{ paginate | default_pagination }}
+{% endpaginate %}
+</div>
+
+
+</article>
+
+{% schema %}
+{
+  "name": "t:general.article",
+  "settings": []
+}
+{% endschema %}
